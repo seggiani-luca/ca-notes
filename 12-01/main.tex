@@ -364,10 +364,10 @@ Two registers are offered for power management:
 \begin{itemize}
 	\item \textbf{PCON}: power management modes for the whole board. It contains some bit that select power modes (power down and deep power down), brownout disabling, and sticky flags for when a power mode is actually entered;
 	\item \textbf{PCONP}: power control for peripherals. Disables/enables individual peripheral functions. Each bit of PCONP turns on (1) or off (0) a peripheral by gating off its clock source.
-A few peripheral functions cannot be turned off: the watchdog timer, the Pin Connect block, and the System Control block..
-Some peripherals have a separate disable
-control if their power consumption is not clock
-dependent (e.g., analog functions).
+	      A few peripheral functions cannot be turned off: the watchdog timer, the Pin Connect block, and the System Control block..
+	      Some peripherals have a separate disable
+	      control if their power consumption is not clock
+	      dependent (e.g., analog functions).
 \end{itemize}
 
 \subsubsection{Entering low-power modes}
@@ -375,8 +375,8 @@ dependent (e.g., analog functions).
 Two instructions suspend execution and
 enter a low-power state:
 \begin{itemize}
-\item WFI: Wait For Interrupt;
-\item WFE: Wait For Event.
+	\item WFI: Wait For Interrupt;
+	\item WFE: Wait For Event.
 \end{itemize}
 With both instructions, the processor remains
 in low-power state until it detects an interrupt.
@@ -389,40 +389,40 @@ To enter power-down modes, the bits in the PCON are used.
 For sleep modes, bits in the SCB are used.
 
 \begin{table}[ht]
-\centering
-\begin{tabular}{c|l|l}
-\multicolumn{3}{c}{\textbf{SCB->SCR (0xE000ED10)}} \\
-\hline
-Bit & Name & Description \\
-\hline
-2 & SLEEPDEEP & 0: Sleep; 1: Deep low-power mode \\
-\hline
-\multicolumn{3}{c}{\textbf{PCON (0x400FC0C0)}} \\
-\hline
-Bit & Name & Description \\
-\hline
-0 & PM0 & Power mode selection bit 0 \\
-1 & PM1 & Power mode selection bit 1 \\
-8 & SMFLAG & Sleep mode entry flag \\
-9 & DSFLAG & Deep Sleep entry flag \\
-10 & PDFLAG & Power-down entry flag \\
-11 & DPDFLAG & Deep Power-down entry flag \\
-\hline
-\end{tabular}
+	\centering
+	\begin{tabular}{c|l|l}
+		\multicolumn{3}{c}{\textbf{SCB->SCR (0xE000ED10)}} \\
+		\hline
+		Bit & Name      & Description                      \\
+		\hline
+		2   & SLEEPDEEP & 0: Sleep; 1: Deep low-power mode \\
+		\hline
+		\multicolumn{3}{c}{\textbf{PCON (0x400FC0C0)}}     \\
+		\hline
+		Bit & Name      & Description                      \\
+		\hline
+		0   & PM0       & Power mode selection bit 0       \\
+		1   & PM1       & Power mode selection bit 1       \\
+		8   & SMFLAG    & Sleep mode entry flag            \\
+		9   & DSFLAG    & Deep Sleep entry flag            \\
+		10  & PDFLAG    & Power-down entry flag            \\
+		11  & DPDFLAG   & Deep Power-down entry flag       \\
+		\hline
+	\end{tabular}
 \end{table}
 
 \begin{table}[ht]
-\centering
-\begin{tabular}{l|c|c|c}
-\hline
-\textbf{Mode} & \textbf{SLEEPDEEP} & \textbf{PM1} & \textbf{PM0} \\
-\hline
-Sleep & 0 & X & X \\
-Deep Sleep & 1 & 0 & 0 \\
-Power-down & 1 & 0 & 1 \\
-Deep Power-down & 1 & 1 & 1 \\
-\hline
-\end{tabular}
+	\centering
+	\begin{tabular}{l|c|c|c}
+		\hline
+		\textbf{Mode}   & \textbf{SLEEPDEEP} & \textbf{PM1} & \textbf{PM0} \\
+		\hline
+		Sleep           & 0                  & X            & X            \\
+		Deep Sleep      & 1                  & 0            & 0            \\
+		Power-down      & 1                  & 0            & 1            \\
+		Deep Power-down & 1                  & 1            & 1            \\
+		\hline
+	\end{tabular}
 \end{table}
 
 \subsubsection{Sleep mode}
@@ -447,19 +447,19 @@ Flash memory enters standby (quick wake-up).
 
 The \textbf{wake-up} is when some interrupts occur, like:
 \begin{itemize}
-\item External interrupts EINT0-EINT3;
-\item Watchdog timer (driven by IRC clock);
-\item RTC alarm interrupt;
-\item GPIO interrupts;
-\item NMI.
+	\item External interrupts EINT0-EINT3;
+	\item Watchdog timer (driven by IRC clock);
+	\item RTC alarm interrupt;
+	\item GPIO interrupts;
+	\item NMI.
 \end{itemize}
 
 \subsubsection{Power-down mode}
 
 \textbf{Power-down mode} is the same as deep sleep, with two additions:
 \begin{itemize}
-\item IRC is stopped;
-\item Flash memory is turned off (i.e., not powered).
+	\item IRC is stopped;
+	\item Flash memory is turned off (i.e., not powered).
 \end{itemize}
 
 This gives higher power savings, but longer wake-up time, as flash operations must be resumed before a code or data access in the flash memory.
@@ -472,9 +472,9 @@ sleep mode, except the watchdog timer.
 
 In \textbf{deep power-down mode} the entire chip is powered off, except:
 \begin{itemize}
-\item RTC (real-time clock) and its backup registers;
-\item RESET pin;
-\item Wake-up Interrupt Controller.
+	\item RTC (real-time clock) and its backup registers;
+	\item RESET pin;
+	\item Wake-up Interrupt Controller.
 \end{itemize}
 The DPDFLAG sticky bit in PCON is set.
 

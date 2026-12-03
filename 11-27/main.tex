@@ -375,9 +375,9 @@ Each peripheral is assigned a base address, with individual registers
 accessed through fixed offsets. Hardware abstraction headers typically
 provide:
 \begin{itemize}
-    \item Base addresses for the main memory regions and peripherals.
-    \item Peripheral-specific base addresses.
-    \item C structures describing the registers and their offsets.
+	\item Base addresses for the main memory regions and peripherals.
+	\item Peripheral-specific base addresses.
+	\item C structures describing the registers and their offsets.
 \end{itemize}
 
 This allows registers to be accessed through pointers to predefined
@@ -398,13 +398,13 @@ between the microcontroller and external hardware.
 
 Before using a pin, its configuration must be established:
 \begin{enumerate}
-    \item \textbf{Pin multiplexing:} select the desired pin function
-    (GPIO or an alternative peripheral function) through the pin
-    configuration registers (PINCON and GPIO configuration registers).
-    \item \textbf{Direction:} configure the pin as input or output
-    through the GPIO direction register (GPIO configuration registers).
-    \item \textbf{Operation:} access the GPIO data registers to read
-    input values or modify output states (GPIO data registers).
+	\item \textbf{Pin multiplexing:} select the desired pin function
+	      (GPIO or an alternative peripheral function) through the pin
+	      configuration registers (PINCON and GPIO configuration registers).
+	\item \textbf{Direction:} configure the pin as input or output
+	      through the GPIO direction register (GPIO configuration registers).
+	\item \textbf{Operation:} access the GPIO data registers to read
+	      input values or modify output states (GPIO data registers).
 \end{enumerate}
 
 The direction setting applies only when the GPIO function is selected;
@@ -421,10 +421,10 @@ The Cortex-M3 includes a \textit{Nested Vectored Interrupt Controller}
 
 Interrupt configuration generally requires:
 \begin{itemize}
-    \item Configuring the peripheral and selecting the appropriate pins (through peripheral configuration registers).
+	\item Configuring the peripheral and selecting the appropriate pins (through peripheral configuration registers).
 	\item Selecting the triggering condition (edge or level) and polarity (through board-specific \textbf{SC}, \textit{System Control}).
-    \item Enabling the interrupt in the NVIC (NVIC registers are the same in all boards).
-    \item Optionally assigning an interrupt priority (also through the NVIC).
+	\item Enabling the interrupt in the NVIC (NVIC registers are the same in all boards).
+	\item Optionally assigning an interrupt priority (also through the NVIC).
 \end{itemize}
 
 When an interrupt occurs, the processor executes the corresponding
@@ -444,17 +444,17 @@ priorities.
 With simultaneous interrupt requests, the
 highest priority device must be served first.
 \begin{itemize}
-	\item 
-In case of multiple interrupt lines, the
-processor solves the problem.
 	\item
-In case of polling, the peripherals are served
-in the same order as they are polled.
+	      In case of multiple interrupt lines, the
+	      processor solves the problem.
 	\item
-In case of vectorized interrupt, the Interrupt
-Controller decides which is the first peripheral
-to be served, and provides the CPU with its
-ID code.
+	      In case of polling, the peripherals are served
+	      in the same order as they are polled.
+	\item
+	      In case of vectorized interrupt, the Interrupt
+	      Controller decides which is the first peripheral
+	      to be served, and provides the CPU with its
+	      ID code.
 \end{itemize}
 The NVIC also has advanced features, of which the processor doesn't know about, such as:
 \begin{itemize}
@@ -482,14 +482,14 @@ processor execution until an appropriate event occurs.
 The available low-power modes depend on the microcontroller
 implementation and may include:
 \begin{itemize}
-    \item \textbf{Sleep:} stops the processor clock while peripherals
-    can continue operating.
-    \item \textbf{Deep sleep:} stops additional clocks and suspends
-    most dynamic operations.
-    \item \textbf{Power-down:} further disables internal clock sources
-    and power-consuming resources.
-    \item \textbf{Deep power-down:} powers off almost the entire chip,
-    retaining only selected wake-up resources.
+	\item \textbf{Sleep:} stops the processor clock while peripherals
+	      can continue operating.
+	\item \textbf{Deep sleep:} stops additional clocks and suspends
+	      most dynamic operations.
+	\item \textbf{Power-down:} further disables internal clock sources
+	      and power-consuming resources.
+	\item \textbf{Deep power-down:} powers off almost the entire chip,
+	      retaining only selected wake-up resources.
 \end{itemize}
 
 
